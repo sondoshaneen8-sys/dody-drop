@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle vdxz6cep</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Nile Drop!</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to bottom, #b3e5fc, #e1f5fe);
+    text-align: center;
+    padding: 40px;
+  }
+
+  h1 {
+    color: #0277bd;
+  }
+
+  .question-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  button {
+    background-color: #0288d1;
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background-color: #01579b;
+  }
+
+  #result {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 30px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  #drop {
+    font-size: 60px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    to { transform: translateY(-10px); }
+  }
+</style>
+</head>
+<body>
+
+<h1>💧 Save the Nile Drop!</h1>
+<p>Help the water drop make the right choices to keep the Nile clean!</p>
+<div id="drop">💧</div>
+
+<div id="game"></div>
+<p id="result"></p>
+
+<script>
+const questions = [
+  {
+    q: "When it rains, should we collect the water in a tank or let it go to the drain?",
+    correct: "Collect it in a tank",
+    options: ["Collect it in a tank", "Let it go to the drain"]
+  },
+  {
+    q: "When washing dishes, should we leave the tap running?",
+    correct: "Turn off the tap",
+    options: ["Turn off the tap", "Keep it running"]
+  },
+  {
+    q: "What’s better — a quick shower or a full bathtub?",
+    correct: "Quick shower",
+    options: ["Quick shower", "Full bathtub"]
+  },
+  {
+    q: "Should factories throw dirty water directly into the Nile?",
+    correct: "No, they must clean it first",
+    options: ["Yes, throw it away", "No, they must clean it first"]
+  },
+  {
+    q: "People throw trash in the river — is that okay?",
+    correct: "No, it pollutes the water",
+    options: ["Yes, it’s fine", "No, it pollutes the water"]
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const gameDiv = document.getElementById("game");
+const resultDiv = document.getElementById("result");
+
+function showQuestion() {
+  if (current >= questions.length) {
+    endGame();
+    return;
+  }
+
+  const q = questions[current];
+  gameDiv.innerHTML = `
+    <div class="question-box">
+      <h2>${q.q}</h2>
+      ${q.options.map(opt => `<button onclick="checkAnswer('${opt}')">${opt}</button>`).join("")}
+    </div>
+  `;
+}
+
+function checkAnswer(selected) {
+  const correct = questions[current].correct;
+  if (selected === correct) {
+    score++;
+  }
+  current++;
+  showQuestion();
+}
+
+function endGame() {
+  gameDiv.innerHTML = "";
+  if (score >= 3) {
+    resultDiv.innerHTML = `🌈 You Saved the Nile Drop!<br>Your Score: ${score}/${questions.length}`;
+  } else {
+    resultDiv.innerHTML = `💀 Polluted Nile! Try again and make better choices.<br>Your Score: ${score}/${questions.length}`;
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
+
+
+  <script>
+    
+  </script>
+</body>
+</html>
